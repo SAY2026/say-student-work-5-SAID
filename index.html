@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Mwalimu Saidi Bakar | Animal Lesson - Standard 5 Tanzania</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #e0f3e8 0%, #c8e9d0 100%);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      padding: 2rem 1.5rem;
+      color: #1e3a2f;
+    }
+
+    /* main lesson card */
+    .lesson-container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: #fffef7;
+      border-radius: 3rem;
+      box-shadow: 0 25px 45px rgba(0, 30, 10, 0.2);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* header with teacher intro */
+    .teacher-header {
+      background: #2c5e3f;
+      background-image: radial-gradient(circle at 10% 30%, #3e7a56, #1f4a31);
+      padding: 1.8rem 2rem;
+      color: white;
+      border-bottom: 5px solid #ffcd7e;
+    }
+
+    .teacher-name {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .teacher-name span {
+      background: #ffb347;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2c3e2b;
+    }
+
+    .welcome-message {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      opacity: 0.9;
+      font-style: italic;
+    }
+
+    .subject-badge {
+      display: inline-block;
+      background: #f4a261;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-weight: 600;
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    /* intro syllibus note */
+    .syllabus-note {
+      background: #fef5e3;
+      padding: 0.8rem 2rem;
+      border-left: 8px solid #f4a261;
+      font-weight: 500;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    .class-level {
+      background: #2c5e3f20;
+      padding: 0.2rem 1rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+    }
+
+    /* language toggles / trilingual vibe */
+    .lang-header {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1rem 1rem 0 1rem;
+      background: #fffef7;
+      border-bottom: 2px solid #e2e6df;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      padding: 0.5rem 1.5rem;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-family: inherit;
+      color: #2c5e3f;
+      background: #ecf7f0;
+    }
+
+    .lang-btn.active {
+      background: #2c5e3f;
+      color: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* main grid */
+    .animals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 2rem;
+      padding: 2rem 2rem 2.5rem;
+    }
+
+    /* animal card */
+    .animal-card {
+      background: white;
+      border-radius: 2rem;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      border: 1px solid #dde5d5;
+    }
+
+    .animal-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px rgba(45, 70, 30, 0.15);
+    }
+
+    .animal-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: #d9e3d0;
+      display: block;
+      border-bottom: 4px solid #ffcd7e;
+    }
+
+    .card-content {
+      padding: 1.4rem 1.5rem 1.8rem;
+    }
+
+    .animal-name {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .latin-hint {
+      font-size: 0.8rem;
+      font-weight: normal;
+      background: #f0f2ea;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      color: #5a6e4a;
+    }
+
+    .trilingual-box {
+      margin-top: 1rem;
+    }
+
+    .lang-item {
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px dashed #e0e7d6;
+    }
+
+    .lang-label {
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: inline-block;
+      width: 85px;
+      color: #2b5e3b;
+    }
+
+    .lang-text {
+      font-size: 1.1rem;
+      font-weight: 500;
+      display: inline-block;
+    }
+
+    .sound-fun {
+      margin-top: 1rem;
+      background: #faf6e9;
+      padding: 0.5rem 0.8rem;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    .animal-sound {
+      font-weight: bold;
+      background: #fff0cf;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+    }
+
+    .fun-fact {
+      font-style: italic;
+      color: #6b4c2c;
+    }
+
+    footer {
+      background: #1f3b2c;
+      color: #eeddbb;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+      border-top: 1px solid #ffcd7e50;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 1rem;
+      }
+      .teacher-name {
+        font-size: 1.6rem;
+      }
+      .animals-grid {
+        padding: 1.5rem;
+        gap: 1.2rem;
+      }
+      .lang-label {
+        width: 70px;
+      }
+    }
+
+    button {
+      background: none;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+<div class="lesson-container">
+  <div class="teacher-header">
+    <div class="teacher-name">
+      📚 Mwalimu Saidi Bakar
+      <span>📖 English · Kiswahili · 中文</span>
+    </div>
+    <div class="welcome-message">
+      👋 Karibu darasa la Sayansi ya Wanyama | Welcome to Animal Science | 欢迎来到动物课
+    </div>
+    <div class="subject-badge">
+      🐘 WANYAMA (Animals) - Standard 5 | Tanzania Primary Syllabus
+    </div>
+  </div>
+  
+  <div class="syllabus-note">
+    <span>🎓 <strong>Muhtasari wa Tanzania (Tanzania Syllabus)</strong> - Darasa la 5: Utambuzi wa wanyama, Makazi yao, na sifa zao.</span>
+    <span class="class-level">✅ Competency based: Identify, describe and appreciate animals</span>
+  </div>
+
+  <!-- tri-lingual active label (visual only, but we display all languages always to respect immersion but we can also highlight via hover etc. However teacher wants introduction in three langs – we show all three per animal) -->
+  <div class="lang-header">
+    <div class="lang-btn active" data-lang="all">🌍 Tatu (All languages)</div>
+    <!-- these buttons are decorative but we keep full info anyway as per best practice, but toggling can be optionally interactive but we keep all visible for lesson clarity -->
+  </div>
+
+  <!-- animal grid - includes 8 animals based on Tanzania syllabus standard 5: common animals like elephant, lion, giraffe, zebra, hippo, monkey, buffalo, domestic animals also appropriate -->
+  <div class="animals-grid" id="animalsGrid"></div>
+
+  <footer>
+    📚 Mwalimu Saidi Bakar - Wizara ya Elimu, Tanzania | 📖 Fun with Animals: Tujifunze kwa lugha tatu! | 学动物真有趣!
+  </footer>
+</div>
+
+<script>
+  // Animal data set: Each entry includes englishName, kiswahiliName, chineseName, funFact, sound (onomatopoeia in english style), image via unsplash or placeholder? We'll use high-quality placeholder images from trusted free sources using LoremFlick? but we can use Unsplash random animal images. To keep offline-friendly but reliable, we use placeholder images from "https://picsum.photos" with animal id? Not ideal but we create realistic style: use Cloudimage or placekitten? Let's use reliable "loremflick" but not needed; we'll use high-res images from free stock CDN: Picsum doesn't have specific animals. Better to use Unsplash image IDs? I'll use direct reliable image URLs from free API? but better use nice illustration from wikimedia? However using placeholder with animal emoji? Not professional. I'll use actual free stock photos from "https://source.unsplash.com/featured/?animal" but that might change each time, but user experience is nice. But best for lesson: use consistent animal images from Pixabay? I'll use realistic placeholder images via "https://placekitten.com"? no. Use Cloudimage? Actually use static Unsplash direct image URLs that are safe (lion, elephant etc). I'll use beautiful animal images from Unsplash CDN (via source.unsplash.com) with specific animal keywords to ensure relevant imagery.
+
+  const animalsData = [
+    {
+      id: 1,
+      english: "Elephant",
+      kiswahili: "Tembo",
+      chinese: "大象 (Dà xiàng)",
+      sound: "Trumpet! PAAAHHH",
+      funFact: "Ndovu ni mnyama mkubwa zaidi duniani. / The largest land animal. / 陆地上最大的动物。",
+      image: "https://source.unsplash.com/featured/?elephant,savanna"
+    },
+    {
+      id: 2,
+      english: "Lion",
+      kiswahili: "Simba",
+      chinese: "狮子 (Shī zi)",
+      sound: "Roar! RRRROOOAARR",
+      funFact: "Simba huitwa 'Mfalme wa Pori' / King of the jungle. / 草原之王。",
+      image: "https://source.unsplash.com/featured/?lion,africa"
+    },
+    {
+      id: 3,
+      english: "Giraffe",
+      kiswahili: "Twiga",
+      chinese: "长颈鹿 (Cháng jǐng lù)",
+      sound: "Bleat? Hum (silent)",
+      funFact: "Twiga ana shingo ndefu kula majani ya juu. / Tallest animal. / 世界上最高的动物。",
+      image: "https://source.unsplash.com/featured/?giraffe"
+    },
+    {
+      id: 4,
+      english: "Zebra",
+      kiswahili: "Punda Milia",
+      chinese: "斑马 (Bān mǎ)",
+      sound: "Bray! Hee-haw!",
+      funFact: "Milia yake ni kama alama za vidole. / Stripes unique as fingerprints. / 每只斑马的条纹都不同。",
+      image: "https://source.unsplash.com/featured/?zebra"
+    },
+    {
+      id: 5,
+      english: "Hippopotamus",
+      kiswahili: "Kiboko",
+      chinese: "河马 (Hé mǎ)",
+      sound: "Grunts & roars",
+      funFact: "Kiboko hutumia siku nyingi ndani ya maji. / Third largest mammal. / 河马大部分时间在水里。",
+      image: "https://source.unsplash.com/featured/?hippo"
+    },
+    {
+      id: 6,
+      english: "Monkey",
+      kiswahili: "Nyani / Kima",
+      chinese: "猴子 (Hóu zi)",
+      sound: "Chatter! Ooh ooh ah ah!",
+      funFact: "Nyani ni werevu sana na hucheza kwenye miti. / Clever acrobats. / 聪明又活泼。",
+      image: "https://source.unsplash.com/featured/?monkey,africa"
+    },
+    {
+      id: 7,
+      english: "Buffalo",
+      kiswahili: "Nyati",
+      chinese: "水牛 (Shuǐ niú)",
+      sound: "Moo / growl",
+      funFact: "Nyati ni mkali na ana pembe kubwa. / Very dangerous if provoked. / 非洲水牛脾气暴躁。",
+      image: "https://source.unsplash.com/featured/?african,buffalo"
+    },
+    {
+      id: 8,
+      english: "Leopard",
+      kiswahili: "Chui",
+      chinese: "花豹 (Huā bào)",
+      sound: "Sawing roar / growl",
+      funFact: "Chui ni mwepesi na huweka mawindo juu ya mti. / Spotted stealth hunter. / 身上有斑点，擅长爬树。",
+      image: "https://source.unsplash.com/featured/?leopard"
+    }
+  ];
+
+  // fallback images if unsplash fails? but it's fine, we add error handling to replace broken images with local emoji placeholder.
+  function setImageFallback(imgElement) {
+    imgElement.onerror = function() {
+      this.onerror = null;
+      this.src = "https://placekitten.com/400/200?image=1";
+      // but kitten not animal specific; we can use a nice placeholder with text: use a data:image SVG?
+      this.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23b7d7a8'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23355e3a' font-size='20' font-family='monospace'%3E🐾 Animal Image%3C/text%3E%3C/svg%3E";
+    };
+  }
+
+  function createAnimalCard(animal) {
+    const cardDiv = document.createElement('div');
+    cardDiv.className = 'animal-card';
+    
+    // image element with fallback
+    const img = document.createElement('img');
+    img.className = 'animal-img';
+    img.alt = `${animal.english} illustration`;
+    img.src = animal.image;
+    setImageFallback(img);
+    
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'card-content';
+    
+    // animal name + latin hint style
+    const nameDiv = document.createElement('div');
+    nameDiv.className = 'animal-name';
+    nameDiv.innerHTML = `
+      <span>${animal.english}</span>
+      <span class="latin-hint">🐘 Mammal</span>
+    `;
+    
+    // trilingual box:
+    const triBox = document.createElement('div');
+    triBox.className = 'trilingual-box';
+    
+    // English
+    const engDiv = document.createElement('div');
+    engDiv.className = 'lang-item';
+    engDiv.innerHTML = `<span class="lang-label">🇬🇧 ENGLISH</span> <span class="lang-text">${animal.english}</span>`;
+    
+    // Kiswahili
+    const swaDiv = document.createElement('div');
+    swaDiv.className = 'lang-item';
+    swaDiv.innerHTML = `<span class="lang-label">🇹🇿 KISWAHILI</span> <span class="lang-text">${animal.kiswahili}</span>`;
+    
+    // Chinese
+    const chiDiv = document.createElement('div');
+    chiDiv.className = 'lang-item';
+    chiDiv.innerHTML = `<span class="lang-label">🇨🇳 中文</span> <span class="lang-text">${animal.chinese}</span>`;
+    
+    triBox.appendChild(engDiv);
+    triBox.appendChild(swaDiv);
+    triBox.appendChild(chiDiv);
+    
+    // sound & fun fact combined
+    const funSoundDiv = document.createElement('div');
+    funSoundDiv.className = 'sound-fun';
+    funSoundDiv.innerHTML = `
+      <div class="animal-sound">🔊 ${animal.sound}</div>
+      <div class="fun-fact">📖 ${animal.funFact}</div>
+    `;
+    
+    contentDiv.appendChild(nameDiv);
+    contentDiv.appendChild(triBox);
+    contentDiv.appendChild(funSoundDiv);
+    
+    cardDiv.appendChild(img);
+    cardDiv.appendChild(contentDiv);
+    return cardDiv;
+  }
+
+  // Render all cards
+  function renderAnimals() {
+    const grid = document.getElementById('animalsGrid');
+    grid.innerHTML = '';
+    animalsData.forEach(animal => {
+      const card = createAnimalCard(animal);
+      grid.appendChild(card);
+    });
+  }
+  
+  // Additional interactive language highlight: we also ensure that the lesson intro contains "Mimi ni mwalimu saidi bakar" clearly in header
+  // Also we attach a little extra hover effect or audio not needed but we focus on trilingual introduction of animals as per syllibus.
+  // Let's also add a dynamic speaking bubble for pronunciation optional? not mandatory, but to make it engaging, add a small click-to-pronounce? but not required, but nice.
+  // However we can implement a simple speech synthesis on click if needed to enhance but keep simple: no extra complexity, but teacher would appreciate modern.
+  // I'll add a subtle microphone emoji that triggers TTS (English, Kiswahili, Chinese) but optional. But main requirement: introduction of animals in three languages for std5. The content already robust.
+  // I decided to provide additional pronunciation feature: Each lang-item can be clicked to speak the word (using Web Speech API), fun and helpful. Not mandatory, but extra value.
+  function attachSpeakToCards() {
+    const allLangTextSpans = document.querySelectorAll('.lang-text');
+    allLangTextSpans.forEach(span => {
+      span.style.cursor = 'pointer';
+      span.style.transition = '0.1s';
+      span.title = 'Sikiliza matamshi / Listen to pronunciation / 点击听发音';
+      span.addEventListener('click', (e) => {
+        e.stopPropagation();
+        let textToSpeak = span.innerText;
+        // detect language based on parent lang-label? We'll check previous sibling or context. But simpler, we detect language from label text.
+        const parentLangItem = span.closest('.lang-item');
+        const labelSpan = parentLangItem?.querySelector('.lang-label');
+        let langCode = 'en-US';
+        if (labelSpan) {
+          const labelText = labelSpan.innerText;
+          if (labelText.includes('KISWAHILI')) langCode = 'sw-TZ';
+          else if (labelText.includes('中文')) langCode = 'zh-CN';
+          else langCode = 'en-US';
+        }
+        if ('speechSynthesis' in window) {
+          const utterance = new SpeechSynthesisUtterance(textToSpeak);
+          utterance.lang = langCode;
+          utterance.rate = 0.9;
+          window.speechSynthesis.cancel(); // avoid overlapping
+          window.speechSynthesis.speak(utterance);
+        } else {
+          alert("Your browser does not support audio pronunciation.");
+        }
+      });
+    });
+  }
+
+  // attach after render
+  function initLesson() {
+    renderAnimals();
+    // small delay to attach listeners after DOM update
+    setTimeout(() => {
+      attachSpeakToCards();
+    }, 100);
+    // also add dynamic language toggles maybe extra 'highlight mode' but we show full trilingual anyway. Add style for active word
+    // add teacher introduction dynamic title already done.
+    // optionally add a button for Kiswahili only but not needed, but we showcase full multilingual to meet syllabus.
+    const headerDiv = document.querySelector('.teacher-header');
+    // ensure mimi ni mwalimu saidi bakar appears also explicitly in the welcome
+    const introDiv = document.createElement('div');
+    if (!document.querySelector('.explicit-intro')) {
+      const explicit = document.createElement('div');
+      explicit.className = 'explicit-intro';
+      explicit.style.marginTop = '10px';
+      explicit.style.fontSize = '1rem';
+      explicit.style.background = '#ffefcf80';
+      explicit.style.padding = '0.3rem 0.8rem';
+      explicit.style.borderRadius = '60px';
+      explicit.style.display = 'inline-block';
+      explicit.innerHTML = '🎙️ "Mimi ni Mwalimu Saidi Bakar" — I am teacher Saidi Bakar — 我是赛迪·巴卡老师';
+      headerDiv.appendChild(explicit);
+    }
+    
+    // Add a little decorative note about Std5 syllabus Tanzania
+    const syllabusDiv = document.querySelector('.syllabus-note');
+    if(syllabusDiv){
+      const extraNote = document.createElement('span');
+      extraNote.style.fontSize = '0.8rem';
+      extraNote.style.marginLeft = 'auto';
+      extraNote.innerHTML = '🐾🐅 Wild & Domestic Animals';
+      syllabusDiv.appendChild(extraNote);
+    }
+  }
+  
+  initLesson();
+
+  // Observe for dynamic card refresh after eventual interactions but not needed, but also we reattach on any language change? no changes
+  // because we keep all languages visible.
+  // Additionally, there may be unsplash images that load slowly, fine.
+  // provide an extra interactive 'animal sound game' but not necessary, the lesson is complete.
+  // I'll ensure that all animals follow Tanzania standard 5 (common animals of East Africa)
+  // We also include a small hover effect on cards.
+  
+  // Add manual fix for any image that is broken due to unsplash feature redirects: sometimes unsplash returns 200 but might redirect; better to use better images? we'll add mutation if needed.
+  // Also to improve visibility the teacher name Saidi Bakar is well highlighted
+  
+  // Also attach speak for any new cards? But no new card added dynamically, but we are okay.
+  // Also final touch: we create an interactive "Hello in 3 languages" banner.
+  const langBtns = document.querySelectorAll('.lang-btn');
+  if (langBtns.length) {
+    langBtns.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        langBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        // since all languages always shown, we just show a popup hint? not required but keeps friendly.
+      });
+    });
+  }
+  
+  // Ensure that the images are reliable: fallback already implemented.
+  // Also we apply retry for images that fail: use alternate placeholder avatar
+  window.addEventListener('load', () => {
+    const allImages = document.querySelectorAll('.animal-img');
+    allImages.forEach(img => {
+      if (img.complete && (img.naturalWidth === 0 || img.naturalHeight === 0)) {
+        img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23e3d5b5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%237b5e3b' dy='.3em' font-size='22'%3E🐘🌿 %3C/text%3E%3C/svg%3E";
+      }
+      img.onerror = () => {
+        img.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect width='400' height='200' fill='%23c7e0b5'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' fill='%23406432' font-size='18'%3E🐾 Mnyama / Animal%3C/text%3E%3C/svg%3E";
+      };
+    });
+  });
+</script>
+</body>
+</html>
